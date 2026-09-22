@@ -1,8 +1,10 @@
-# iSDFT: Information-Proximal Self-Distillation for Continual Learning
+# iSDFT: Information-Proximal Self-Distillation for Continual Learning in LLMs
+
+[Paper (PDF)](https://arxiv.org/pdf/2609.24646) · [arXiv](https://arxiv.org/abs/2609.24646) · [Checkpoints and evaluation results](https://huggingface.co/collections/KickItLikeShika/isdft-info-proximal-self-distillation-fine-tuning)
 
 iSDFT learns from demonstrations while controlling how much the student moves toward its teacher. We build on on-policy self-distillation fine-tuning: the student generates a response, and a teacher conditioned on a demonstration provides token-level guidance. Instead of always matching the full teacher distribution, iSDFT constructs the closest distribution to the current student that satisfies a teacher-information constraint. A separate KL anchor to the frozen initial model limits drift during training.
 
-This repository contains the iSDFT trainer, the Tool Use and Science datasets, and their task evaluators. The paper is coming; we will add the arXiv link and citation here when it is available.
+This repository contains the iSDFT trainer, the Tool Use and Science datasets, and their task evaluators.
 
 ## Trained checkpoints
 
@@ -93,6 +95,22 @@ python eval_science.py \
 Both evaluators use vLLM and write `eval_results.json` (accuracy, per-example scores, and configuration) and `eval_responses.json` (generated responses and references).
 
 For capability retention, evaluate the initial model and the specialised checkpoint with identical benchmark settings, then report the difference in percentage points. The requirements include a pinned revision of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) and EvalPlus.
+
+## Citation
+
+If you use iSDFT in your research, please cite our paper:
+
+```bibtex
+@misc{khamis2026isdftinformationproximalselfdistillationcontinual,
+  title={iSDFT: Information-Proximal Self-Distillation for Continual Learning in LLMs},
+  author={Ahmed Khaled Khamis and Xiaotong Ji and Hassan Jaber and Rasul Tutunov and Matthieu Zimmer and Jun Wang and Haitham Bou-Ammar},
+  year={2026},
+  eprint={2609.24646},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2609.24646},
+}
+```
 
 ## Acknowledgements
 
